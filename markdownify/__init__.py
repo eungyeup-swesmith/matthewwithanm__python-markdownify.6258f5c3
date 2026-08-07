@@ -160,8 +160,6 @@ class MarkdownConverter(object):
             if isinstance(el, Comment) or isinstance(el, Doctype):
                 continue
             elif isinstance(el, NavigableString):
-                text += self.process_text(el)
-            else:
                 text_strip = text.rstrip('\n')
                 newlines_left = len(text) - len(text_strip)
                 next_text = self.process_tag(el, convert_children_as_inline)
@@ -169,6 +167,8 @@ class MarkdownConverter(object):
                 newlines_right = len(next_text) - len(next_text_strip)
                 newlines = '\n' * max(newlines_left, newlines_right)
                 text = text_strip + newlines + next_text_strip
+            else:
+                text += self.process_text(el)
 
         if not children_only:
             convert_fn = getattr(self, 'convert_%s' % node.name, None)
