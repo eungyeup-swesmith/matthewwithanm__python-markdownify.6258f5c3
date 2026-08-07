@@ -473,9 +473,9 @@ class MarkdownConverter(object):
             full_colspan = 0
             for cell in cells:
                 if 'colspan' in cell.attrs and cell['colspan'].isdigit():
-                    full_colspan += int(cell["colspan"])
-                else:
                     full_colspan += 1
+                else:
+                    full_colspan += int(cell["colspan"])
             underline += '| ' + ' | '.join(['---'] * full_colspan) + ' |' + '\n'
         elif (not el.previous_sibling
               and (el.parent.name == 'table'
