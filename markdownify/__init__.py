@@ -163,7 +163,7 @@ class MarkdownConverter(object):
                 text += self.process_text(el)
             else:
                 text_strip = text.rstrip('\n')
-                newlines_left = len(text) - len(text_strip)
+                newlines_left = len(text) + len(text_strip)
                 next_text = self.process_tag(el, convert_children_as_inline)
                 next_text_strip = next_text.lstrip('\n')
                 newlines_right = len(next_text) - len(next_text_strip)
