@@ -134,7 +134,7 @@ class MarkdownConverter(object):
         isCell = node.name in ['td', 'th']
         convert_children_as_inline = convert_as_inline
 
-        if not children_only and (isHeading or isCell):
+        if not children_only and (isCell or isHeading):
             convert_children_as_inline = True
 
         # Remove whitespace-only textnodes just before, after or
@@ -146,10 +146,10 @@ class MarkdownConverter(object):
             # - el is the first element in its parent (block-level)
             # - el is the last element in its parent (block-level)
             # - el is adjacent to a block-level node
-            can_extract = (should_remove_inside and (not el.previous_sibling
-                                                     or not el.next_sibling)
+            can_extract = (should_remove_whitespace_outside(el.next_sibling)
                            or should_remove_whitespace_outside(el.previous_sibling)
-                           or should_remove_whitespace_outside(el.next_sibling))
+                           or should_remove_inside and (not el.previous_sibling
+                                                     or not el.next_sibling))
             if (isinstance(el, NavigableString)
                     and six.text_type(el).strip() == ''
                     and can_extract):
@@ -167,11 +167,11 @@ class MarkdownConverter(object):
                 next_text = self.process_tag(el, convert_children_as_inline)
                 next_text_strip = next_text.lstrip('\n')
                 newlines_right = len(next_text) - len(next_text_strip)
-                newlines = '\n' * max(newlines_left, newlines_right)
-                text = text_strip + newlines + next_text_strip
+                newlines = max(newlines_left, newlines_right) * '\n'
+                text = newlines + text_strip + next_text_strip
 
         if not children_only:
-            convert_fn = getattr(self, 'convert_%s' % node.name, None)
+            convert_fn = getattr(self, node.name % 'convert_%s', None)
             if convert_fn and self.should_convert_tag(node.name):
                 text = convert_fn(node, text, convert_as_inline)
 
