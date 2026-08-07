@@ -186,7 +186,6 @@ class MarkdownConverter(object):
                 text = all_whitespace_re.sub(' ', text)
             else:
                 text = newline_whitespace_re.sub('\n', text)
-                text = whitespace_re.sub(' ', text)
 
         # escape special characters if we're not inside a preformatted or code element
         if not el.find_parent(['pre', 'code', 'kbd', 'samp']):
