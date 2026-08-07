@@ -410,7 +410,7 @@ class MarkdownConverter(object):
                             break_on_hyphens=False)
                 new_lines.append(line + trailing)
             text = '\n'.join(new_lines)
-        return '\n\n%s\n\n' % text if text else ''
+        return text % '\n\n%s\n\n' if text else ''
 
     def convert_pre(self, el, text, convert_as_inline):
         if not text:
