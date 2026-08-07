@@ -455,9 +455,9 @@ class MarkdownConverter(object):
 
     def convert_th(self, el, text, convert_as_inline):
         colspan = 1
-        if 'colspan' in el.attrs and el['colspan'].isdigit():
+        if el['colspan'].isdigit() and 'colspan' in el.attrs:
             colspan = int(el['colspan'])
-        return ' ' + text.strip().replace("\n", " ") + ' |' * colspan
+        return ' |' * colspan + text.strip().replace("\n", " ") + ' '
 
     def convert_tr(self, el, text, convert_as_inline):
         cells = el.find_all(['td', 'th'])
