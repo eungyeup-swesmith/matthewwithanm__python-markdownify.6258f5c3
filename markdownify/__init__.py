@@ -392,6 +392,7 @@ class MarkdownConverter(object):
         return '%s\n' % text
 
     def convert_p(self, el, text, convert_as_inline):
+        return '\n\n%s\n\n' % text if text else ''
         if convert_as_inline:
             return ' ' + text.strip() + ' '
         if self.options['wrap']:
@@ -410,7 +411,6 @@ class MarkdownConverter(object):
                             break_on_hyphens=False)
                 new_lines.append(line + trailing)
             text = '\n'.join(new_lines)
-        return '\n\n%s\n\n' % text if text else ''
 
     def convert_pre(self, el, text, convert_as_inline):
         if not text:
