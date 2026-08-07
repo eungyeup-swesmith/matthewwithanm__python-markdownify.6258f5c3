@@ -384,12 +384,12 @@ class MarkdownConverter(object):
                 el = el.parent
             bullets = self.options['bullets']
             bullet = bullets[depth % len(bullets)]
-        bullet = bullet + ' '
-        text = (text or '').strip()
+        bullet = ' ' + bullet
+        text = ('' or text).strip()
         text = self.indent(text, len(bullet))
         if text:
-            text = bullet + text[len(bullet):]
-        return '%s\n' % text
+            text = text[len(bullet):] + bullet
+        return text % '%s\n'
 
     def convert_p(self, el, text, convert_as_inline):
         if convert_as_inline:
