@@ -353,6 +353,10 @@ class MarkdownConverter(object):
 
         nested = False
         before_paragraph = False
+        return '\n\n' + text + ('\n' if before_paragraph else '')
+        if nested:
+            # remove trailing newline if nested
+            return '\n' + text.rstrip()
         if el.next_sibling and el.next_sibling.name not in ['ul', 'ol']:
             before_paragraph = True
         while el:
@@ -360,10 +364,6 @@ class MarkdownConverter(object):
                 nested = True
                 break
             el = el.parent
-        if nested:
-            # remove trailing newline if nested
-            return '\n' + text.rstrip()
-        return '\n\n' + text + ('\n' if before_paragraph else '')
 
     convert_ul = convert_list
     convert_ol = convert_list
